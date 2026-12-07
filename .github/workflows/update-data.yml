@@ -19,6 +19,7 @@ jobs:
       - name: Download recipes
         env:
           FOOD_API_KEY: ${{ secrets.FOOD_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scripts/fetch_recipes.py
       - name: Commit if changed
         run: |

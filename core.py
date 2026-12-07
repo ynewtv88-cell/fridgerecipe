@@ -105,9 +105,18 @@ QUICK_PICKS = ["계란", "밥", "김치", "양파", "참치", "두부", "햄", "
 
 
 def label(canon: str) -> str:
-    """Display label: 'egg · 계란'."""
-    en = ENGLISH.get(canon)
-    return f"{en} · {canon}" if en and en != canon else canon
+    """English display label for a canonical ingredient."""
+    return ENGLISH.get(canon, canon)
+
+
+def en_ingredient(recipe: dict, canon: str) -> str:
+    """English name of one of a recipe's ingredients (uses the data's translation if present)."""
+    if canon in ENGLISH:
+        return ENGLISH[canon]
+    ing, en = recipe.get("ingredients", []), recipe.get("ingredients_en") or []
+    if len(en) == len(ing) and canon in ing:
+        return en[ing.index(canon)]
+    return canon
 
 
 # ---------------------------------------------------------------------------
@@ -173,7 +182,10 @@ def parse_ingredients(text: str, recipes: list[dict]) -> tuple[list[str], dict[s
                 continue
             seen.add(canon)
             word = next((a for a in _SYNONYM_GROUPS.get(canon, []) if a.replace(" ", "") == g), g)
-            pretty.append(word)
+            if not word.isascii():
+                word = ENGLISH.get(canon, word)
+            if word.isascii() and word not in pretty:
+                pretty.append(word)
         unknown[item] = pretty
     return known, unknown
 
@@ -321,6 +333,8 @@ def validate_answer(text: str, candidates: list[dict], allergies: list[str], max
                 raise AnswerError(f"minutes {d['minutes']} over limit")
             if allergy_hits(by_id[rid], allergies):
                 raise AnswerError("contains allergy")
+            if not d["name"].isascii() and by_id[rid].get("name_en"):
+                d["name"] = by_id[rid]["name_en"]  # keep the screen in English
             d["uses"] = [str(x) for x in d["uses"]]
             d["missing"] = [str(x) for x in d["missing"]]
             d["source"] = "ai"
@@ -377,10 +391,10 @@ def code_only(candidates: list[dict], have: list[str], max_minutes: int, n: int 
         if mins > max_minutes:
             continue
         out.append({
-            "recipe_id": c["recipe_id"], "name": c["name"], "minutes": mins,
-            "uses": [ENGLISH.get(i, i) for i in c["ingredients"] if i in have],
-            "missing": [ENGLISH.get(i, i) for i in missing_for(c, have)],
-            "steps": c["steps"], "source": "original",
+            "recipe_id": c["recipe_id"], "name": c.get("name_en") or c["name"], "minutes": mins,
+            "uses": [en_ingredient(c, i) for i in c["ingredients"] if i in have],
+            "missing": [en_ingredient(c, i) for i in missing_for(c, have)],
+            "steps": c.get("steps_en") or c["steps"], "source": "original",
         })
         if len(out) == n:
             break
@@ -406,7 +420,7 @@ def recipe_text(d: dict) -> str:
     for i, s in enumerate(d["steps"], 1):
         s = re.sub(r"^\s*\d+[.)]\s*", "", s)
         lines.append(f"{i}. {s}")
-    lines += ["", "Made with FridgeRecipe · Recipe data: 식품의약품안전처 조리식품의 레시피 DB"]
+    lines += ["", "Made with FridgeRecipe · Recipe data: Korea Ministry of Food and Drug Safety recipe database"]
     return "\n".join(lines)
 
 

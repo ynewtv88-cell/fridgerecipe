@@ -233,7 +233,7 @@ with left:
         st.pills("Quick add", core.QUICK_PICKS, selection_mode="multi", format_func=core.label,
                  key="picks", label_visibility="collapsed")
         st.text_area("Type ingredients", key="typed", height=88, label_visibility="collapsed",
-                     placeholder="Type more, separated by commas — e.g. tuna, onion, 두부")
+                     placeholder="Type more, separated by commas — e.g. tuna, onion, tofu")
         st.text_input("Allergies", key="allergy", placeholder="e.g. egg, shrimp, peanut")
 
         st.markdown('<div class="section" style="margin-top:.6rem">Conditions</div>', unsafe_allow_html=True)
@@ -277,7 +277,7 @@ with right:
                 """<div class="empty"><div class="big">Your recipes will appear here</div>
                 <div>Pick a few ingredients on the left and press <b>Find recipes</b>.</div>
                 <div class="howto">
-                  <div><b>01 · ADD</b>What's in your fridge, in English or Korean</div>
+                  <div><b>01 · ADD</b>Tap or type what's in your fridge</div>
                   <div><b>02 · SET</b>How long you have and which tools</div>
                   <div><b>03 · COOK</b>Six steps or fewer, no hard techniques</div>
                 </div></div>""",
@@ -334,7 +334,7 @@ with right:
 note = (f"{DATA['total_count']} sample recipes · real data loads after FOOD_API_KEY is added"
         if DATA.get("sample") else f"{DATA['total_count']:,} recipes · updated {DATA['updated_at']}")
 st.markdown(
-    f'<div class="foot">Recipe data: 식품의약품안전처 조리식품의 레시피 DB (공공데이터포털) · {note}'
+    f'<div class="foot">Recipe data: Korea Ministry of Food and Drug Safety recipe database (data.go.kr) · {note}'
     f'{" · Demo mode" if demo_mode else " · AI by Claude"}</div>',
     unsafe_allow_html=True,
 )

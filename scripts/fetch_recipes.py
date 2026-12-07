@@ -2,6 +2,8 @@
 
 Run by the GitHub Action every Monday. Needs the FOOD_API_KEY environment variable
 (apply at https://www.foodsafetykorea.go.kr/api/main.do).
+If ANTHROPIC_API_KEY is also set, new recipes get English names, steps and ingredients
+(translated once with Claude Haiku and kept in the file, so later runs only translate new ones).
 If anything fails, the script exits with an error and the old data file is kept.
 """
 from __future__ import annotations
@@ -89,6 +91,62 @@ def convert(row: dict) -> dict | None:
     }
 
 
+TRANSLATE_PROMPT = """Translate these Korean recipes into plain, simple English for beginner cooks.
+For each recipe return: recipe_id (copy it), name_en (short English dish name),
+steps_en (one English sentence per Korean step, same count and order, keep every amount, start each with "N. "),
+ingredients_en (one short English name per item in "ingredients", same count and order).
+Answer with JSON only: {"items":[{"recipe_id":"","name_en":"","steps_en":[],"ingredients_en":[]}]}
+
+"""
+
+
+def claude(key: str, text: str) -> str:
+    req = urllib.request.Request(
+        "https://api.anthropic.com/v1/messages",
+        data=json.dumps({"model": "claude-haiku-5-5", "max_tokens": 16000,
+                         "messages": [{"role": "user", "content": text}]}).encode(),
+        headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=180) as r:
+        return "".join(b.get("text", "") for b in json.load(r)["content"])
+
+
+def add_english(recipes: list[dict], key: str, batch: int = 15) -> None:
+    old = {}
+    if OUT.exists():
+        for r in json.loads(OUT.read_text(encoding="utf-8")).get("recipes", []):
+            if r.get("name_en"):
+                old[(r["recipe_id"], r["name"])] = r
+    todo = []
+    for r in recipes:
+        prev = old.get((r["recipe_id"], r["name"]))
+        if prev and len(prev.get("steps_en", [])) == len(r["steps"]) and \
+                len(prev.get("ingredients_en", [])) == len(r["ingredients"]):
+            r.update(name_en=prev["name_en"], steps_en=prev["steps_en"], ingredients_en=prev["ingredients_en"])
+        else:
+            todo.append(r)
+    if not key:
+        print(f"ANTHROPIC_API_KEY not set: {len(todo)} recipes stay in Korean.")
+        return
+    print(f"Translating {len(todo)} recipes...")
+    for i in range(0, len(todo), batch):
+        chunk = todo[i:i + batch]
+        payload = [{"recipe_id": r["recipe_id"], "name": r["name"], "steps": r["steps"],
+                    "ingredients": r["ingredients"]} for r in chunk]
+        try:
+            text = claude(key, TRANSLATE_PROMPT + json.dumps(payload, ensure_ascii=False))
+            items = json.loads(text[text.find("{"):text.rfind("}") + 1])["items"]
+        except Exception as e:  # skip this batch, keep Korean
+            print(f"  batch {i // batch + 1}: translation failed ({e})")
+            continue
+        by_id = {r["recipe_id"]: r for r in chunk}
+        for it in items:
+            r = by_id.get(str(it.get("recipe_id")))
+            if r and isinstance(it.get("name_en"), str) and len(it.get("steps_en", [])) == len(r["steps"]) \
+                    and len(it.get("ingredients_en", [])) == len(r["ingredients"]):
+                r.update(name_en=it["name_en"], steps_en=it["steps_en"], ingredients_en=it["ingredients_en"])
+
+
 def main() -> int:
     key = os.environ.get("FOOD_API_KEY", "").strip()
     if not key:
@@ -102,6 +160,7 @@ def main() -> int:
     recipes = [r for r in (convert(x) for x in rows) if r]
     if len(recipes) < 100:
         raise RuntimeError(f"only {len(recipes)} recipes parsed; refusing to overwrite data")
+    add_english(recipes, os.environ.get("ANTHROPIC_API_KEY", "").strip())
     OUT.write_text(json.dumps({
         "updated_at": date.today().isoformat(),
         "total_count": total,

@@ -39,7 +39,10 @@ code-matched original recipes.
 **Real recipe data**
 1. Get an API key at [식품안전나라 Open API](https://www.foodsafetykorea.go.kr/api/main.do) (조리식품의 레시피 DB, COOKRCP01).
 2. GitHub repo → *Settings → Secrets and variables → Actions* → new secret `FOOD_API_KEY`.
-3. *Actions → Update recipe data → Run workflow*. The Action writes `data/recipes.json`; Streamlit restarts with it.
+3. (Optional) add a second secret `ANTHROPIC_API_KEY` so new recipes are translated into English once
+   (about $0.30 for the whole database; later runs only translate new recipes). Without it, recipes shown
+   without AI stay in Korean.
+4. *Actions → Update recipe data → Run workflow*. The Action writes `data/recipes.json`; Streamlit restarts with it.
    If the download fails, the old file is kept.
 
 **Run locally**
