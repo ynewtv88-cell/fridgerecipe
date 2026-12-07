@@ -102,8 +102,13 @@ header[data-testid="stHeader"] { background: transparent; }
 # Data and keys
 # ---------------------------------------------------------------------------
 @st.cache_data
-def load_data():
+def load_data(version: tuple):
     return core.load_recipes(), core.load_demo()
+
+
+def data_version() -> tuple:
+    # reload the cache whenever a data file changes
+    return tuple((p.name, p.stat().st_mtime) for p in sorted(core.DATA_DIR.glob("*.json")))
 
 
 def api_key() -> str | None:
@@ -114,7 +119,7 @@ def api_key() -> str | None:
     return key or os.environ.get("ANTHROPIC_API_KEY")
 
 
-DATA, PRESETS = load_data()
+DATA, PRESETS = load_data(data_version())
 RECIPES = DATA["recipes"]
 BY_ID = {r["recipe_id"]: r for r in RECIPES}
 
@@ -246,10 +251,10 @@ with left:
 
         if demo_mode:
             st.caption("Demo mode · try a sample fridge:")
-            shown = [p for p in PRESETS if p.get("short")][:3]
-            cols = st.columns(len(shown))
+            shown = [p for p in PRESETS if p.get("short")][:3] or PRESETS[:3]
+            cols = st.columns(max(len(shown), 1))
             for col, p in zip(cols, shown):
-                col.button(p["short"], key=f"preset_{p['label']}", on_click=use_preset, args=(p,),
+                col.button(p.get("short") or p["label"], key=f"preset_{p['label']}", on_click=use_preset, args=(p,),
                            use_container_width=True, help=p["label"])
 
 with right:
