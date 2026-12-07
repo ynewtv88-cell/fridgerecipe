@@ -129,6 +129,36 @@ ss.setdefault("selected", 0)
 ss.setdefault("auto_search", False)
 ss.setdefault("ai_off", False)  # set when the key is refused or credit ran out
 ss.setdefault("typed", "")
+ss.setdefault("picks", [])
+ss.setdefault("allergy", "")
+ss.setdefault("time", 20)
+ss.setdefault("tools", list(core.TOOLS))
+ss.setdefault("pending_view", None)
+
+# Shortcut links (used by the slides): ?try=eggs | potato | tuna | basic | allergy | typo  (&view=2 opens card 2)
+SCENARIOS = {
+    "basic": dict(typed="eggs, rice, onion, kimchi, tuna", allergy="", time=20, tools=["frying pan"]),
+    "allergy": dict(typed="rice, tuna, kimchi, tofu, mayo", allergy="egg", time=10, tools=["microwave"]),
+    "typo": dict(typed="tuan, rice, egg", allergy="shrimp", time=20, tools=list(core.TOOLS)),
+}
+_try = (st.query_params.get("try") or "").lower()
+if _try and ss.get("qp_done") != _try:
+    ss.qp_done = _try
+    scen = SCENARIOS.get(_try)
+    if scen is None:
+        _, presets = core.load_recipes(), core.load_demo()
+        p = next((x for x in presets if (x.get("short") or "").lower() == _try), None)
+        if p:
+            scen = dict(typed=", ".join(core.ENGLISH.get(i, i) for i in p["ingredients"]), allergy="", time=20,
+                        tools=list(core.TOOLS))
+    if scen:
+        ss.update(scen)
+        ss.picks = []
+        ss.auto_search = True
+        try:
+            ss.pending_view = max(0, int(st.query_params.get("view", "1")) - 1)
+        except ValueError:
+            ss.pending_view = None
 
 
 STEP_NUM = re.compile(r"^\s*\d+[.)]\s*")
@@ -242,9 +272,9 @@ with left:
         st.text_input("Allergies", key="allergy", placeholder="e.g. egg, shrimp, peanut")
 
         st.markdown('<div class="section" style="margin-top:.6rem">Conditions</div>', unsafe_allow_html=True)
-        st.segmented_control("Cooking time", [10, 20, 30], default=20, key="time",
+        st.segmented_control("Cooking time", [10, 20, 30], key="time",
                              format_func=lambda m: f"{m} min")
-        st.pills("Tools", core.TOOLS, selection_mode="multi", default=core.TOOLS, key="tools",
+        st.pills("Tools", core.TOOLS, selection_mode="multi", key="tools",
                  format_func=lambda t: {"frying pan": "🍳 Pan", "microwave": "📡 Microwave", "pot": "🍲 Pot"}[t])
 
         clicked = st.button("Find recipes", type="primary", use_container_width=True)
@@ -261,6 +291,9 @@ with right:
     if clicked or ss.auto_search:
         ss.auto_search = False
         run_search()
+        if ss.pending_view is not None and ss.results and ss.results["dishes"]:
+            ss.selected = min(ss.pending_view, len(ss.results["dishes"]) - 1)
+        ss.pending_view = None
     res = ss.results
     if res and res["unknown"]:
         for word, guesses in res["unknown"].items():
