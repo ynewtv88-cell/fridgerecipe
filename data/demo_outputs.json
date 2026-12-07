@@ -3,57 +3,268 @@
  "presets": [
   {
    "label": "Eggs, rice, kimchi",
-   "ingredients": ["계란", "밥", "김치"],
+   "ingredients": [
+    "계란",
+    "밥",
+    "김치"
+   ],
    "dishes": [
-    {"recipe_id": "S03", "name": "Kimchi fried rice", "minutes": 10, "uses": ["rice", "kimchi", "egg"], "missing": ["green onion"],
-     "steps": ["Chop the kimchi into small pieces.", "Heat a little oil in a pan and fry the kimchi for 2 minutes.", "Add 1 bowl of rice and stir until mixed.", "Fry an egg in another pan.", "Put the egg on top of the rice."]},
-    {"recipe_id": "S04", "name": "Egg fried rice", "minutes": 8, "uses": ["rice", "egg"], "missing": ["green onion"],
-     "steps": ["Heat oil in a pan.", "Crack in 2 eggs and stir until scrambled.", "Add 1 bowl of rice and stir-fry for 2 minutes.", "Season with 1 teaspoon of soy sauce."]},
-    {"recipe_id": "S09", "name": "Soy sauce egg rice", "minutes": 5, "uses": ["rice", "egg"], "missing": ["seaweed (gim)"],
-     "steps": ["Fry 1 egg until the white is set but the yolk is soft.", "Put it on a bowl of warm rice.", "Add 1 tablespoon of soy sauce and 1 teaspoon of sesame oil.", "Mix and eat."]}
-   ]
+    {
+     "recipe_id": "S03",
+     "name": "Kimchi fried rice",
+     "minutes": 10,
+     "uses": [
+      "rice",
+      "kimchi",
+      "egg"
+     ],
+     "missing": [
+      "green onion"
+     ],
+     "steps": [
+      "Chop the kimchi into small pieces.",
+      "Heat a little oil in a pan and fry the kimchi for 2 minutes.",
+      "Add 1 bowl of rice and stir until mixed.",
+      "Fry an egg in another pan.",
+      "Put the egg on top of the rice."
+     ]
+    },
+    {
+     "recipe_id": "S04",
+     "name": "Egg fried rice",
+     "minutes": 8,
+     "uses": [
+      "rice",
+      "egg"
+     ],
+     "missing": [
+      "green onion"
+     ],
+     "steps": [
+      "Heat oil in a pan.",
+      "Crack in 2 eggs and stir until scrambled.",
+      "Add 1 bowl of rice and stir-fry for 2 minutes.",
+      "Season with 1 teaspoon of soy sauce."
+     ]
+    },
+    {
+     "recipe_id": "S09",
+     "name": "Soy sauce egg rice",
+     "minutes": 5,
+     "uses": [
+      "rice",
+      "egg"
+     ],
+     "missing": [
+      "seaweed (gim)"
+     ],
+     "steps": [
+      "Fry 1 egg until the white is set but the yolk is soft.",
+      "Put it on a bowl of warm rice.",
+      "Add 1 tablespoon of soy sauce and 1 teaspoon of sesame oil.",
+      "Mix and eat."
+     ]
+    }
+   ],
+   "short": "🥚 Egg & kimchi"
   },
   {
    "label": "Eggs, rice, onion, kimchi, tuna",
-   "ingredients": ["계란", "밥", "양파", "김치", "참치"],
+   "ingredients": [
+    "계란",
+    "밥",
+    "양파",
+    "김치",
+    "참치"
+   ],
    "dishes": [
-    {"recipe_id": "S01", "name": "Rolled omelette", "minutes": 10, "uses": ["egg", "onion"], "missing": [],
-     "steps": ["Beat 3 eggs with a pinch of salt.", "Chop the onion finely and mix it into the eggs.", "Heat a little oil in a pan on low heat and pour in a thin layer of egg.", "When the bottom is cooked, roll it to one side.", "Pour the rest of the egg and keep rolling until finished.", "Rest 1 minute, then slice."]},
-    {"recipe_id": "S02", "name": "Kimchi tuna fried rice", "minutes": 10, "uses": ["kimchi", "tuna", "rice"], "missing": [],
-     "steps": ["Chop the kimchi and drain the tuna.", "Heat oil in a pan and fry the kimchi for 2 minutes.", "Add the tuna and 1 bowl of rice and stir-fry.", "Finish with a little sesame oil."]}
+    {
+     "recipe_id": "S01",
+     "name": "Rolled omelette",
+     "minutes": 10,
+     "uses": [
+      "egg",
+      "onion"
+     ],
+     "missing": [],
+     "steps": [
+      "Beat 3 eggs with a pinch of salt.",
+      "Chop the onion finely and mix it into the eggs.",
+      "Heat a little oil in a pan on low heat and pour in a thin layer of egg.",
+      "When the bottom is cooked, roll it to one side.",
+      "Pour the rest of the egg and keep rolling until finished.",
+      "Rest 1 minute, then slice."
+     ]
+    },
+    {
+     "recipe_id": "S02",
+     "name": "Kimchi tuna fried rice",
+     "minutes": 10,
+     "uses": [
+      "kimchi",
+      "tuna",
+      "rice"
+     ],
+     "missing": [],
+     "steps": [
+      "Chop the kimchi and drain the tuna.",
+      "Heat oil in a pan and fry the kimchi for 2 minutes.",
+      "Add the tuna and 1 bowl of rice and stir-fry.",
+      "Finish with a little sesame oil."
+     ]
+    }
    ]
   },
   {
    "label": "Tofu, kimchi, pork",
-   "ingredients": ["두부", "김치", "돼지고기"],
+   "ingredients": [
+    "두부",
+    "김치",
+    "돼지고기"
+   ],
    "dishes": [
-    {"recipe_id": "S28", "name": "Tofu with stir-fried kimchi", "minutes": 15, "uses": ["tofu", "kimchi", "pork"], "missing": [],
-     "steps": ["Boil the tofu for 2 minutes, then slice it.", "Fry 100 g of pork in a pan.", "Add 1 cup of kimchi and 1 teaspoon of sugar and fry 3 minutes.", "Serve the tofu next to the kimchi."]},
-    {"recipe_id": "S06", "name": "Kimchi stew", "minutes": 25, "uses": ["kimchi", "pork", "tofu"], "missing": ["onion", "green onion"],
-     "steps": ["Fry 100 g of pork in a pot.", "Add 1 cup of kimchi and fry together.", "Pour in 2 cups of water and bring to a boil.", "Add the tofu and cook 10 more minutes."]}
+    {
+     "recipe_id": "S28",
+     "name": "Tofu with stir-fried kimchi",
+     "minutes": 15,
+     "uses": [
+      "tofu",
+      "kimchi",
+      "pork"
+     ],
+     "missing": [],
+     "steps": [
+      "Boil the tofu for 2 minutes, then slice it.",
+      "Fry 100 g of pork in a pan.",
+      "Add 1 cup of kimchi and 1 teaspoon of sugar and fry 3 minutes.",
+      "Serve the tofu next to the kimchi."
+     ]
+    },
+    {
+     "recipe_id": "S06",
+     "name": "Kimchi stew",
+     "minutes": 25,
+     "uses": [
+      "kimchi",
+      "pork",
+      "tofu"
+     ],
+     "missing": [
+      "onion",
+      "green onion"
+     ],
+     "steps": [
+      "Fry 100 g of pork in a pot.",
+      "Add 1 cup of kimchi and fry together.",
+      "Pour in 2 cups of water and bring to a boil.",
+      "Add the tofu and cook 10 more minutes."
+     ]
+    }
    ]
   },
   {
    "label": "Potatoes, onion",
-   "ingredients": ["감자", "양파"],
+   "ingredients": [
+    "감자",
+    "양파"
+   ],
    "dishes": [
-    {"recipe_id": "S12", "name": "Stir-fried potatoes", "minutes": 15, "uses": ["potato", "onion"], "missing": ["carrot"],
-     "steps": ["Cut 2 potatoes into thin strips and rinse in cold water.", "Slice the onion.", "Fry the potatoes in oil for 5 minutes.", "Add the onion and season with salt."]},
-    {"recipe_id": "S19", "name": "Potato pancake", "minutes": 20, "uses": ["potato", "onion"], "missing": [],
-     "steps": ["Grate 2 potatoes and a little onion.", "Squeeze out some of the water.", "Add a pinch of salt.", "Spread in an oiled pan and cook both sides until golden."]},
-    {"recipe_id": "S30", "name": "Microwave potatoes", "minutes": 8, "uses": ["potato"], "missing": [],
-     "steps": ["Wash 2 potatoes and cut them in half.", "Put them in a bowl with a little water.", "Cover and microwave for 6 minutes.", "Eat with a pinch of salt."]}
-   ]
+    {
+     "recipe_id": "S12",
+     "name": "Stir-fried potatoes",
+     "minutes": 15,
+     "uses": [
+      "potato",
+      "onion"
+     ],
+     "missing": [
+      "carrot"
+     ],
+     "steps": [
+      "Cut 2 potatoes into thin strips and rinse in cold water.",
+      "Slice the onion.",
+      "Fry the potatoes in oil for 5 minutes.",
+      "Add the onion and season with salt."
+     ]
+    },
+    {
+     "recipe_id": "S19",
+     "name": "Potato pancake",
+     "minutes": 20,
+     "uses": [
+      "potato",
+      "onion"
+     ],
+     "missing": [],
+     "steps": [
+      "Grate 2 potatoes and a little onion.",
+      "Squeeze out some of the water.",
+      "Add a pinch of salt.",
+      "Spread in an oiled pan and cook both sides until golden."
+     ]
+    },
+    {
+     "recipe_id": "S30",
+     "name": "Microwave potatoes",
+     "minutes": 8,
+     "uses": [
+      "potato"
+     ],
+     "missing": [],
+     "steps": [
+      "Wash 2 potatoes and cut them in half.",
+      "Put them in a bowl with a little water.",
+      "Cover and microwave for 6 minutes.",
+      "Eat with a pinch of salt."
+     ]
+    }
+   ],
+   "short": "🥔 Potato"
   },
   {
    "label": "Rice, tuna, kimchi",
-   "ingredients": ["밥", "참치", "김치"],
+   "ingredients": [
+    "밥",
+    "참치",
+    "김치"
+   ],
    "dishes": [
-    {"recipe_id": "S36", "name": "Kimchi tuna rice bowl", "minutes": 5, "uses": ["rice", "tuna", "kimchi"], "missing": [],
-     "steps": ["Chop the kimchi and drain the tuna.", "Put them on a bowl of rice.", "Cover and microwave for 2 minutes.", "Add a little sesame oil and mix."]},
-    {"recipe_id": "S02", "name": "Kimchi tuna fried rice", "minutes": 10, "uses": ["kimchi", "tuna", "rice"], "missing": [],
-     "steps": ["Chop the kimchi and drain the tuna.", "Heat oil in a pan and fry the kimchi for 2 minutes.", "Add the tuna and 1 bowl of rice and stir-fry.", "Finish with a little sesame oil."]}
-   ]
+    {
+     "recipe_id": "S36",
+     "name": "Kimchi tuna rice bowl",
+     "minutes": 5,
+     "uses": [
+      "rice",
+      "tuna",
+      "kimchi"
+     ],
+     "missing": [],
+     "steps": [
+      "Chop the kimchi and drain the tuna.",
+      "Put them on a bowl of rice.",
+      "Cover and microwave for 2 minutes.",
+      "Add a little sesame oil and mix."
+     ]
+    },
+    {
+     "recipe_id": "S02",
+     "name": "Kimchi tuna fried rice",
+     "minutes": 10,
+     "uses": [
+      "kimchi",
+      "tuna",
+      "rice"
+     ],
+     "missing": [],
+     "steps": [
+      "Chop the kimchi and drain the tuna.",
+      "Heat oil in a pan and fry the kimchi for 2 minutes.",
+      "Add the tuna and 1 bowl of rice and stir-fry.",
+      "Finish with a little sesame oil."
+     ]
+    }
+   ],
+   "short": "🐟 Tuna & kimchi"
   }
  ]
 }

@@ -88,7 +88,7 @@ header[data-testid="stHeader"] { background: transparent; }
 .empty { text-align: center; padding: 2.6rem 1.5rem; color: var(--muted); }
 .empty .big { font-family: 'Fraunces', Georgia, serif; font-size: 1.6rem; color: var(--ink); margin-bottom: .4rem; }
 .howto { display: flex; gap: .8rem; justify-content: center; margin-top: 1.4rem; flex-wrap: wrap; }
-.howto div { background: #F8F6F1; border-radius: 14px; padding: .8rem 1rem; width: 170px; font-size: .88rem; text-align: left; }
+.howto div { background: #F8F6F1; border-radius: 14px; padding: .8rem 1rem; width: 150px; font-size: .88rem; text-align: left; }
 .howto b { display: block; color: var(--sage); font-size: .78rem; letter-spacing: .06em; margin-bottom: .2rem; }
 
 .foot { color: var(--muted); font-size: .8rem; margin-top: 2.5rem; text-align: center; }
@@ -237,22 +237,20 @@ with left:
         st.text_input("Allergies", key="allergy", placeholder="e.g. egg, shrimp, peanut")
 
         st.markdown('<div class="section" style="margin-top:.6rem">Conditions</div>', unsafe_allow_html=True)
-        c1, c2 = st.columns([1, 1.25])
-        with c1:
-            st.segmented_control("Cooking time", [10, 20, 30], default=20, key="time",
-                                 format_func=lambda m: f"{m} min")
-        with c2:
-            st.pills("Tools", core.TOOLS, selection_mode="multi", default=core.TOOLS, key="tools",
-                     format_func=lambda t: {"frying pan": "🍳 Pan", "microwave": "📡 Microwave", "pot": "🍲 Pot"}[t])
+        st.segmented_control("Cooking time", [10, 20, 30], default=20, key="time",
+                             format_func=lambda m: f"{m} min")
+        st.pills("Tools", core.TOOLS, selection_mode="multi", default=core.TOOLS, key="tools",
+                 format_func=lambda t: {"frying pan": "🍳 Pan", "microwave": "📡 Microwave", "pot": "🍲 Pot"}[t])
 
         clicked = st.button("Find recipes", type="primary", use_container_width=True)
 
         if demo_mode:
             st.caption("Demo mode · try a sample fridge:")
-            cols = st.columns(len(PRESETS[:3]))
-            for col, p in zip(cols, PRESETS[:3]):
-                col.button(p["label"], key=f"preset_{p['label']}", on_click=use_preset, args=(p,),
-                           use_container_width=True)
+            shown = [p for p in PRESETS if p.get("short")][:3]
+            cols = st.columns(len(shown))
+            for col, p in zip(cols, shown):
+                col.button(p["short"], key=f"preset_{p['label']}", on_click=use_preset, args=(p,),
+                           use_container_width=True, help=p["label"])
 
 with right:
     if clicked or ss.auto_search:
