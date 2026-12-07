@@ -1,0 +1,32 @@
+name: Update recipe data
+
+on:
+  schedule:
+    - cron: "0 18 * * 0"   # every Monday 03:00 KST
+  workflow_dispatch:        # run by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download recipes
+        env:
+          FOOD_API_KEY: ${{ secrets.FOOD_API_KEY }}
+        run: python scripts/fetch_recipes.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet data/recipes.json; then
+            echo "No change"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/recipes.json
+          git commit -m "Update recipe data"
+          git push
